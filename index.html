@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Hán Cổ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .header-info {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+        .han-viet {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+        .toggle-btn {
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        .toggle-btn:hover {
+            background-color: #2980b9;
+        }
+        .answer-section {
+            display: none;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #ccc;
+        }
+        /* --- CSS CHO PHẦN HƯỚNG DẪN VIẾT CHỮ --- */
+        .tu-vung {
+            cursor: pointer;
+            position: relative;
+        }
+        .tu-vung:hover::after {
+            content: "Click xem bút thuận";
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background: #2c3e50;
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            margin-left: 10px;
+            z-index: 10;
+            font-weight: normal;
+        }
+        .stroke-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            min-width: 300px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+        .close-btn:hover { color: #e74c3c; }
+        #character-target {
+            width: 250px;
+            height: 250px;
+            margin: 15px auto;
+            border: 2px dashed #bdc3c7;
+            border-radius: 8px;
+            background-color: #fcfcfc;
+            cursor: crosshair;
+        }
+        .modal-controls button {
+            margin: 0 10px;
+            padding: 8px 15px;
+            background-color: #27ae60;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .modal-controls button:hover { background-color: #2ecc71; }
+        .chu-han {
+            font-size: 1.8em;
+            font-family: "PMingLiU", "MingLiU", "Kaiti", serif;
+            letter-spacing: 5px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .dich-nghia {
+            font-style: italic;
+            color: #27ae60;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        .chiet-tu table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .chiet-tu th, .chiet-tu td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .chiet-tu th {
+            background-color: #f2f2f2;
+        }
+        .tu-vung {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-info">
+        ÔN TẬP CUỐI HỌC KỲ 3 NĂM 2 KHÓA IX KHOA PHTX<br>
+        Môn : Hán cổ<br>
+        Phần I. (Từ âm Hán Việt viết chữ Hán và dịch nghĩa)
+    </div>
+
+    <div class="card">
+        <div class="han-viet">1. Hữu khách chí, khán ngã phụ. Ngã nghênh khách, nhập thất nội.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">有客至，看我父。我迎客，入室內。</div>
+            <div class="dich-nghia">Dịch: Có khách đến, thăm cha tôi. Tôi rước khách vào trong nhà.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">有</td><td>Hữu</td><td>Gồm bộ Nguyệt (月 - mặt trăng/nhục) và chữ Hựu (又 - bàn tay). <em>Mẹo nhớ: Tay cầm miếng thịt (nhục) mang ý nghĩa là "có" của cải.</em></td></tr>
+                    <tr><td class="tu-vung">客</td><td>Khách</td><td>Gồm bộ Miên (宀 - mái nhà) và chữ Các (各 - mỗi/đến). <em>Mẹo nhớ: Người từ nơi khác đi đến dưới mái nhà mình là "khách".</em></td></tr>
+                    <tr><td class="tu-vung">至</td><td>Chí</td><td>Bộ Chí (至). Hình ảnh một mũi tên cắm phập xuống đất. <em>Ý nghĩa: Đã bay "đến" đích.</em></td></tr>
+                    <tr><td class="tu-vung">看</td><td>Khán</td><td>Gồm bộ Thủ (手 - tay) úp trên bộ Mục (目 - mắt). <em>Mẹo nhớ: Đưa bàn tay lên che ngang mày để "nhìn" cho rõ.</em></td></tr>
+                    <tr><td class="tu-vung">我</td><td>Ngã</td><td>Gồm bộ Thủ (手 - tay) và chữ Qua (戈 - cây giáo). <em>Mẹo nhớ: Tay cầm vũ khí để bảo vệ chính "mình" (tôi, ta).</em></td></tr>
+                    <tr><td class="tu-vung">父</td><td>Phụ</td><td>Bộ Phụ (父). Tượng hình hai tay cầm cây roi hoặc rìu. <em>Ý nghĩa: Người cha lao động và dạy dỗ con cái.</em></td></tr>
+                    <tr><td class="tu-vung">迎</td><td>Nghênh</td><td>Gồm bộ Xước (辶 - bước đi) và chữ Ngang (卬 - ngước lên). <em>Mẹo nhớ: Bước đi ra ngước mặt lên để "đón" người khác.</em></td></tr>
+                    <tr><td class="tu-vung">入</td><td>Nhập</td><td>Bộ Nhập (入). Hình ảnh rễ cây đâm xuống đất hoặc người cúi đầu đi "vào".</td></tr>
+                    <tr><td class="tu-vung">室</td><td>Thất</td><td>Gồm bộ Miên (宀 - mái nhà) và chữ Chí (至 - đến). <em>Mẹo nhớ: Nơi mà người ta đi đến dưới mái nhà để nghỉ ngơi là cái "phòng".</em></td></tr>
+                    <tr><td class="tu-vung">內</td><td>Nội</td><td>Gồm bộ Quynh (冂 - vùng biên giới/phạm vi) và chữ Nhập (入 - vào). <em>Mẹo nhớ: Đi vào trong một ranh giới tức là ở "bên trong".</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="han-viet">2. Phụ kiến khách, vấn tính danh. Phụ tọa hữu, khách tọa tả.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">父見客，問姓名。父坐右，客坐左。</div>
+            <div class="dich-nghia">Dịch: Cha trông thấy khách, hỏi họ tên. Cha ngồi bên phải, khách ngồi bên trái.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">見</td><td>Kiến</td><td>Gồm bộ Mục (目 - mắt) đứng trên bộ Nhân (儿 - người). <em>Mẹo nhớ: Người dùng mắt để "nhìn, thấy".</em></td></tr>
+                    <tr><td class="tu-vung">問</td><td>Vấn</td><td>Gồm bộ Môn (門 - cửa) và bộ Khẩu (口 - miệng). <em>Mẹo nhớ: Mở cửa ghé miệng vào để "hỏi" thăm.</em></td></tr>
+                    <tr><td class="tu-vung">姓</td><td>Tính</td><td>Gồm bộ Nữ (女 - phụ nữ) và chữ Sinh (生 - sinh ra). <em>Mẹo nhớ: Thời xưa theo chế độ mẫu hệ, con sinh ra mang "họ" của mẹ.</em></td></tr>
+                    <tr><td class="tu-vung">名</td><td>Danh</td><td>Gồm bộ Tịch (夕 - đêm tối) và bộ Khẩu (口 - miệng). <em>Mẹo nhớ: Đêm tối không nhìn thấy mặt nhau, phải dùng miệng gọi "tên".</em></td></tr>
+                    <tr><td class="tu-vung">坐</td><td>Tọa</td><td>Gồm hai chữ Nhân (人 - người) trên chữ Thổ (土 - đất). <em>Mẹo nhớ: Hai người đang "ngồi" trên mặt đất nói chuyện.</em></td></tr>
+                    <tr><td class="tu-vung">右</td><td>Hữu</td><td>Gồm bộ Hựu (𠂇 - tay trái/bàn tay) và bộ Khẩu (口 - miệng). <em>Mẹo nhớ: Bàn tay cầm thức ăn đưa vào miệng thường là tay "phải".</em></td></tr>
+                    <tr><td class="tu-vung">左</td><td>Tả</td><td>Gồm bộ Hựu (𠂇 - tay) và chữ Công (工 - công cụ/việc). <em>Mẹo nhớ: Tay giữ công cụ để tay kia làm việc thường là tay "trái".</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="han-viet">3. Tân thư nhứt sách. Tiên sinh giảng, học sinh thính.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">新書一册，先生講，學生聽。</div>
+            <div class="dich-nghia">Dịch: Một cuốn sách mới, thầy giảng, trò nghe.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">新</td><td>Tân</td><td>Gồm chữ Lập (立 - đứng), Mộc (木 - cây) và bộ Cân (斤 - cái búa). <em>Mẹo nhớ: Đứng (Lập) trên cây (Mộc) lấy búa (Cân) đốn gỗ để làm đồ "mới".</em></td></tr>
+                    <tr><td class="tu-vung">書</td><td>Thư</td><td>Gồm bộ Duật (聿 - cây bút) và chữ Viết (曰 - nói). <em>Mẹo nhớ: Dùng bút (Duật) chép lại những lời người ta nói (Viết) đóng thành "sách".</em></td></tr>
+                    <tr><td class="tu-vung">册</td><td>Sách</td><td>Tượng hình. <em>Hình ảnh những thẻ tre (thời xưa dùng để viết) được xâu lại với nhau bằng sợi dây thành một "cuốn/quyển".</em></td></tr>
+                    <tr><td class="tu-vung">先</td><td>Tiên</td><td>Gồm bộ Chỉ (止 - bước chân) nằm trên bộ Nhân (儿 - người). <em>Mẹo nhớ: Bước chân của người đi "trước".</em></td></tr>
+                    <tr><td class="tu-vung">生</td><td>Sinh</td><td>Tượng hình. <em>Hình ảnh một mầm non chồi lên từ mặt đất (Thổ - 土), mang ý nghĩa "sinh ra", "sự sống".</em></td></tr>
+                    <tr><td class="tu-vung">講</td><td>Giảng</td><td>Gồm bộ Ngôn (言 - lời nói) và chữ Cấu (冓 - kết cấu). <em>Mẹo nhớ: Dùng lời nói (Ngôn) để phân tích kết cấu (Cấu) sự việc gọi là "giảng" giải.</em></td></tr>
+                    <tr><td class="tu-vung">學</td><td>Học</td><td>Gồm hai bàn tay (𦥑) nâng mái nhà (冖), bên dưới là đứa trẻ (子 - tử). <em>Mẹo nhớ: Đứa trẻ (Tử) ngồi dưới mái trường hai tay dâng lên tiếp thu kiến thức.</em></td></tr>
+                    <tr><td class="tu-vung">聽</td><td>Thính</td><td>Chữ rất hay. Gồm bộ Nhĩ (耳 - tai), Vương (王 - vua), Thập (十 - mười), Mục (目 - mắt), Nhất (一 - một), Tâm (心 - tim). <em>Mẹo nhớ: Dùng tai (Nhĩ) làm vua (Vương), kết hợp 10 (Thập) mắt (Mục) 1 (Nhất) lòng (Tâm) để "nghe" cho thấu đáo.</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="han-viet">4. Tiên sanh tiên độc tự âm, hậu giải tự nghĩa.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">先生先讀字音，後解字義。</div>
+            <div class="dich-nghia">Dịch: Thầy trước đọc âm chữ, sau giải thích nghĩa chữ.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">讀</td><td>Độc</td><td>Gồm bộ Ngôn (言 - lời nói) và chữ Mại (賣 - bán). <em>Mẹo nhớ: Dùng lời nói (Ngôn) đem bán (Mại) được là nhờ "đọc" sách giỏi.</em></td></tr>
+                    <tr><td class="tu-vung">字</td><td>Tự</td><td>Gồm bộ Miên (宀 - mái nhà) và chữ Tử (子 - con). <em>Mẹo nhớ: Sinh con (Tử) ra trong nhà (Miên) thì phải đặt "chữ" (tên) cho nó.</em></td></tr>
+                    <tr><td class="tu-vung">音</td><td>Âm</td><td>Gồm chữ Lập (立 - đứng) và chữ Nhật (日 - mặt trời). <em>Mẹo nhớ: Đứng (Lập) dưới mặt trời (Nhật) phát ra "âm thanh".</em></td></tr>
+                    <tr><td class="tu-vung">後</td><td>Hậu</td><td>Gồm bộ Xích (彳 - bước chân trái), bộ Yêu (幺 - nhỏ bé) và bộ Truy (夂 - đi sau). <em>Mẹo nhớ: Bước chân nhỏ bé lùi lại bước ở phía "sau".</em></td></tr>
+                    <tr><td class="tu-vung">解</td><td>Giải</td><td>Gồm bộ Giác (角 - sừng), bộ Đao (刀 - dao) và bộ Ngưu (牛 - trâu). <em>Mẹo nhớ: Dùng dao (Đao) tách sừng (Giác) trâu (Ngưu) ra, tức là mổ xẻ, "giải" thích vấn đề.</em></td></tr>
+                    <tr><td class="tu-vung">義</td><td>Nghĩa</td><td>Gồm chữ Dương (羊 - con dê) ở trên và chữ Ngã (我 - ta/vũ khí) ở dưới. <em>Mẹo nhớ: Mang con dê (Dương) đi hiến tế vì lợi ích chung của ta (Ngã) là một hành động trượng "nghĩa".</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="han-viet">5. Minh nguyệt tương xuất, trùng thanh tứ khởi.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">明月將出，蟲聲四起。</div>
+            <div class="dich-nghia">Dịch: Trăng sáng sắp mọc, tiếng côn trùng nổi lên bốn phía.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">明</td><td>Minh</td><td>Gồm bộ Nhật (日 - mặt trời) và bộ Nguyệt (月 - mặt trăng). <em>Mẹo nhớ: Mặt trời và mặt trăng cùng chiếu rọi thì vô cùng "sáng" (minh).</em></td></tr>
+                    <tr><td class="tu-vung">月</td><td>Nguyệt</td><td>Tượng hình. <em>Hình ảnh mặt trăng khuyết.</em></td></tr>
+                    <tr><td class="tu-vung">將</td><td>Tương</td><td>Gồm bộ Tường (爿 - cái giường/bàn), chữ Nhục (肉 - thịt) và bộ Thốn (寸 - tay). <em>Mẹo nhớ: Tay (Thốn) cầm miếng thịt (Nhục) đặt lên bàn (Tường) "sắp sửa" chuẩn bị ăn (hoặc tế lễ). Từ này hay dùng làm phó từ chỉ sự việc "sắp" diễn ra.</em></td></tr>
+                    <tr><td class="tu-vung">出</td><td>Xuất</td><td>Tượng hình. <em>Hình ảnh mầm cây chồi từ dưới đất mọc "ra", nhô lên.</em></td></tr>
+                    <tr><td class="tu-vung">蟲</td><td>Trùng</td><td>Gồm ba bộ Trùng (虫 - côn trùng) xếp chồng lên nhau. <em>Mẹo nhớ: Rất nhiều "côn trùng" tụ tập lại.</em></td></tr>
+                    <tr><td class="tu-vung">聲</td><td>Thanh</td><td>Gồm bộ Thù (殳 - tay cầm binh khí/nhạc cụ) gõ vào khánh đá (phần phía trên bên trái), âm thanh lọt vào bộ Nhĩ (耳 - tai). <em>Mẹo nhớ: Tay gõ nhạc cụ phát ra "âm thanh" để tai nghe thấy.</em></td></tr>
+                    <tr><td class="tu-vung">四</td><td>Tứ</td><td>Tượng hình. <em>Số 4, bốn phía, bốn phương.</em></td></tr>
+                    <tr><td class="tu-vung">起</td><td>Khởi</td><td>Gồm bộ Tẩu (走 - đi, chạy) và chữ Kỷ (己 - bản thân mình). <em>Mẹo nhớ: Tự bản thân (Kỷ) đứng dậy mà bước đi (Tẩu) gọi là "khởi" (bắt đầu, nổi lên).</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="han-viet">6. Thời cao thời đê, thời viễn thời cận. Kỳ thanh bất nhất.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">時高時低，時遠時近。其聲不一。</div>
+            <div class="dich-nghia">Dịch: Lúc cao lúc thấp, lúc xa lúc gần. Tiếng của nó không giống nhau.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">時</td><td>Thời</td><td>Gồm bộ Nhật (日 - mặt trời) và chữ Tự (寺 - ngôi chùa). <em>Mẹo nhớ: Nhìn mặt trời (Nhật) ngả bóng qua nóc chùa (Tự) để đoán biết "thời gian" (lúc, khi).</em></td></tr>
+                    <tr><td class="tu-vung">高</td><td>Cao</td><td>Tượng hình. <em>Hình ảnh một tòa tháp hay lầu gác có nhiều tầng, vươn lên "cao".</em></td></tr>
+                    <tr><td class="tu-vung">低</td><td>Đê</td><td>Gồm bộ Nhân (亻- người) và chữ Để (底 - bên dưới/đáy, lược bỏ nét). <em>Mẹo nhớ: Người cúi mình xuống bên dưới, thể hiện sự "thấp" (đê).</em></td></tr>
+                    <tr><td class="tu-vung">遠</td><td>Viễn</td><td>Gồm bộ Xước (辶 - bước đi) và chữ Viên (袁 - vạt áo dài). <em>Mẹo nhớ: Mặc áo vạt dài (Viên) lặn lội bước đi (Xước) đến một nơi rất "xa" (viễn).</em></td></tr>
+                    <tr><td class="tu-vung">近</td><td>Cận</td><td>Gồm bộ Xước (辶 - bước đi) và chữ Cân (斤 - cái búa). <em>Mẹo nhớ: Đi (Xước) đến chỗ có cái búa, khoảng cách được rút lại "gần" (cận).</em></td></tr>
+                    <tr><td class="tu-vung">其</td><td>Kỳ</td><td>Tượng hình ban đầu là cái nia sảy gạo. <em>Sau được mượn dùng làm đại từ chỉ định nghĩa là "đó, của nó" (ví dụ: kỳ thanh = tiếng của nó).</em></td></tr>
+                    <tr><td class="tu-vung">不</td><td>Bất</td><td>Tượng hình. <em>Hình ảnh rễ cây đâm xuống đất bị nghẽn không mọc lên được, mang ý phủ định là "không".</em></td></tr>
+                    <tr><td class="tu-vung">一</td><td>Nhất</td><td>Tượng hình. <em>Số 1. Trong ngữ cảnh này "bất nhất" nghĩa là không đồng nhất, không giống nhau.</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="han-viet">7. La hán hữu tam nghĩa: nhất, phá tam độc tặc.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">羅漢有三義：一、破三毒賊。</div>
+            <div class="dich-nghia">Dịch: La hán có ba nghĩa: 1- Phá giặc tam độc (tham, sân và si).</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">羅</td><td>La</td><td>Gồm bộ Võng (罒 - cái lưới), bộ Mịch (糸 - sợi tơ) và bộ Duy (隹 - con chim). <em>Mẹo nhớ: Dùng sợi tơ (Mịch) đan thành lưới (Võng) để bắt chim (Duy). Dùng để phiên âm chữ A-la-hán (Arhat).</em></td></tr>
+                    <tr><td class="tu-vung">漢</td><td>Hán</td><td>Gồm bộ Thủy (氵 - nước) và chữ Cận (堇 - đất sét vàng). <em>Vốn là tên dòng sông Hán Thủy, sau dùng phiên âm chữ Hán trong A-la-hán.</em></td></tr>
+                    <tr><td class="tu-vung">破</td><td>Phá</td><td>Gồm bộ Thạch (石 - hòn đá) và chữ Bì (皮 - da). <em>Mẹo nhớ: Dùng hòn đá (Thạch) ném làm rách xước da (Bì), mang nghĩa là đập vỡ, "phá" hoại.</em></td></tr>
+                    <tr><td class="tu-vung">毒</td><td>Độc</td><td>Gồm chữ Sinh (生 - sinh trưởng) và chữ Mẫu (母 - mẹ) biến thể (hoặc chữ Vô 毋 - chớ). <em>Mẹo nhớ: Loại cỏ sinh (Sinh) ra đã có hại không nên (Vô) ăn vì có "độc". (Tam độc: Tham - Sân - Si).</em></td></tr>
+                    <tr><td class="tu-vung">賊</td><td>Tặc</td><td>Gồm bộ Bối (貝 - vỏ bối/tiền bạc), bộ Qua (戈 - cây qua/vũ khí) và chữ Nhung (戎 - binh khí). <em>Mẹo nhớ: Kẻ lăm lăm cầm vũ khí (Qua, Nhung) đi cướp đoạt tiền bạc (Bối) của người khác là "giặc" (tặc).</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="han-viet">8. Nhị, ứng nhân thiên cúng; tam, lai thế bất sanh.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">二、應人天供；三、來世不生。</div>
+            <div class="dich-nghia">Dịch: 2- Đáng thọ sự cúng dường của người và trời; 3- Đời sau không còn sanh tử (luân hồi) nữa.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">二</td><td>Nhị</td><td>Tượng hình. <em>Số 2. (Ý thứ 2 trong 3 nghĩa của A-la-hán).</em></td></tr>
+                    <tr><td class="tu-vung">應</td><td>Ứng</td><td>Gồm bộ Tâm (心 - trái tim) ở dưới và chữ Nhạn (雁 - chim nhạn) mượn âm ở trên. <em>Mẹo nhớ: Trong lòng (Tâm) thấu hiểu để "đáp ứng", ở đây mang nghĩa là "xứng đáng được nhận".</em></td></tr>
+                    <tr><td class="tu-vung">人</td><td>Nhân</td><td>Tượng hình. <em>Hình ảnh người đang đi.</em></td></tr>
+                    <tr><td class="tu-vung">天</td><td>Thiên</td><td>Gồm chữ Nhất (一 - số một) nằm trên chữ Đại (大 - to lớn). <em>Mẹo nhớ: Cái to lớn nhất ở ngay trên đầu con người chính là "bầu trời".</em></td></tr>
+                    <tr><td class="tu-vung">供</td><td>Cúng</td><td>Gồm bộ Nhân (亻- người) và chữ Cộng (共 - cùng nhau). <em>Mẹo nhớ: Nhiều người (Nhân) cùng nhau (Cộng) dâng đồ vật lên tôn kính gọi là "cúng" dường.</em></td></tr>
+                    <tr><td class="tu-vung">三</td><td>Tam</td><td>Tượng hình. <em>Số 3.</em></td></tr>
+                    <tr><td class="tu-vung">來</td><td>Lai</td><td>Tượng hình cây lúa mì. <em>Do lúa mì thời xưa được mang từ nơi khác đến, nên chữ này được mượn để chỉ hành động đi "tới", "đến". Đi với "Thế" (đời) nghĩa là đời sau/đời tới.</em></td></tr>
+                    <tr><td class="tu-vung">世</td><td>Thế</td><td>Tượng hình. Gồm 3 chữ Thập (十 - mười) dính liền nhau thành 30. <em>Mẹo nhớ: Người xưa quan niệm 30 năm là một "thế" hệ, một đời người.</em></td></tr>
+                    <tr><td class="tu-vung">不</td><td>Bất</td><td>Tượng hình rễ cây đâm xuống bị nghẽn. <em>Nghĩa phủ định: "không".</em></td></tr>
+                    <tr><td class="tu-vung">生</td><td>Sanh/Sinh</td><td>Tượng hình. <em>Hình ảnh mầm cây mọc từ đất lên, mang ý nghĩa "sinh ra". "Bất sanh" là không còn tái sinh luân hồi.</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="han-viet">9. Bồ tát thị Ấn Độ ngữ, Trung Quốc dịch vi giác hữu tình.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">菩薩是印度語，中國譯為覺有情。</div>
+            <div class="dich-nghia">Dịch: Bồ tát là tiếng Ấn Độ, Trung Quốc dịch là “Giác hữu tình”.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">菩</td><td>Bồ</td><td>Gồm bộ Thảo (艹 - cỏ non) và chữ Phẫu (剖 - chia ra/mượn âm). <em>Dùng để phiên âm chữ Bodhi (Bồ-đề/Giác ngộ) trong tiếng Phạn.</em></td></tr>
+                    <tr><td class="tu-vung">薩</td><td>Tát</td><td>Gồm bộ Thảo (艹) và chữ Sản (產 - sinh ra/mượn âm). <em>Dùng để phiên âm chữ Sattva (Tát-đỏa/Hữu tình) trong tiếng Phạn. Cụm "Bồ-tát" là gọi tắt của Bồ-đề-tát-đỏa (Bodhisattva).</em></td></tr>
+                    <tr><td class="tu-vung">是</td><td>Thị</td><td>Gồm bộ Nhật (日 - mặt trời) và chữ Chính (正 - ngay thẳng). <em>Mẹo nhớ: Rõ ràng như mặt trời chiếu sáng một cách ngay ngắn, mang nghĩa khẳng định "là", "đúng".</em></td></tr>
+                    <tr><td class="tu-vung">印</td><td>Ấn</td><td>Gồm bộ Tiết (卩 - đốt tre/cái triện) chắp tay ấn xuống. <em>Ở đây là từ mượn để phiên âm chữ "Ấn" trong "Ấn Độ".</em></td></tr>
+                    <tr><td class="tu-vung">度</td><td>Độ</td><td>Gồm bộ Nghiễm (广 - mái nhà rộng) và chữ Trạch (廿 - mượn âm/đo đạc). <em>Nghĩa gốc là đo lường, ở đây đi kèm chữ Ấn thành tên quốc gia "Ấn Độ".</em></td></tr>
+                    <tr><td class="tu-vung">語</td><td>Ngữ</td><td>Gồm bộ Ngôn (言 - lời nói) và chữ Ngô (吾 - ta, tôi). <em>Mẹo nhớ: Lời nói (Ngôn) do chính ta (Ngô) phát ra gọi là ngôn "ngữ".</em></td></tr>
+                    <tr><td class="tu-vung">中</td><td>Trung</td><td>Tượng hình. <em>Mũi tên xuyên trúng ngay "giữa" hồng tâm.</em></td></tr>
+                    <tr><td class="tu-vung">國</td><td>Quốc</td><td>Gồm bộ Vi (囗 - bờ cõi bao quanh) và chữ Ngọc (玉). <em>Mẹo nhớ: Một đất "nước" (Quốc) phải có đường biên giới (Vi) bảo vệ ngọc ngà châu báu (Ngọc) bên trong.</em></td></tr>
+                    <tr><td class="tu-vung">譯</td><td>Dịch</td><td>Gồm bộ Ngôn (言 - lời nói) và chữ Dịch (睪 - nhìn thấu/mượn âm). <em>Mẹo nhớ: Dùng lời nói (Ngôn) để chuyển đổi, giải thích ngôn ngữ này sang ngôn ngữ khác gọi là "dịch".</em></td></tr>
+                    <tr><td class="tu-vung">為</td><td>Vi/Vị</td><td>Gồm bộ Hỏa (灬 - lửa) bên dưới (ở dạng phồn thể). <em>Nghĩa trong câu này là "làm", "trở thành" (dịch làm/dịch là).</em></td></tr>
+                    <tr><td class="tu-vung">覺</td><td>Giác</td><td>Gồm bộ Kiến (見 - nhìn thấy), bộ Mịch (冖 - che đậy) và bộ Hào (爻 - đan chéo). <em>Mẹo nhớ: Mắt nhìn thấy (Kiến) thấu qua lớp che đậy để nhận ra chân lý gọi là "giác" ngộ.</em></td></tr>
+                    <tr><td class="tu-vung">有</td><td>Hữu</td><td>Gồm bộ Nguyệt (月 - nhục/thịt) và bộ Hựu (又 - tay). <em>Mẹo nhớ: Tay có nắm miếng thịt nghĩa là "có".</em></td></tr>
+                    <tr><td class="tu-vung">情</td><td>Tình</td><td>Gồm bộ Tâm (忄 - trái tim/tâm trí) và chữ Thanh (青 - xanh). <em>Mẹo nhớ: Cảm xúc phát ra từ trái tim (Tâm) gọi là "tình" cảm. (Hữu tình: chúng sinh có tình cảm, tri giác).</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="han-viet">10. Giác tức giác ngộ, hữu tình tức chúng sanh.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">覺即覺悟，有情即眾生。</div>
+            <div class="dich-nghia">Dịch: Giác, tức là giác ngộ; Hữu tình là chúng sanh.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">覺</td><td>Giác</td><td>Gồm bộ Kiến (見 - nhìn thấy), bộ Mịch (冖 - che đậy) và bộ Hào (爻 - đan chéo). <em>Mẹo nhớ: Mắt nhìn thấy (Kiến) thấu qua lớp mây mù che đậy để nhận ra chân lý gọi là "giác".</em></td></tr>
+                    <tr><td class="tu-vung">即</td><td>Tức</td><td>Gồm bộ Cấn (艮 - bát ăn cơm/dừng lại) và bộ Tiết (卩 - người ngồi quỳ). <em>Mẹo nhớ: Người ngồi quỳ ngay sát bát cơm chuẩn bị ăn, nghĩa là "đến gần", "ngay lập tức", hay dùng với nghĩa "tức là".</em></td></tr>
+                    <tr><td class="tu-vung">悟</td><td>Ngộ</td><td>Gồm bộ Tâm (忄 - trái tim/tâm trí) và chữ Ngô (吾 - ta, tôi). <em>Mẹo nhớ: Tâm trí của chính ta (Ngô) tự nhận thức, tự sáng tỏ ra chân lý gọi là "ngộ".</em></td></tr>
+                    <tr><td class="tu-vung">有</td><td>Hữu</td><td>Gồm bộ Nguyệt (月 - nhục/thịt) và bộ Hựu (又 - tay). <em>Mẹo nhớ: Tay có nắm miếng thịt nghĩa là "có".</em></td></tr>
+                    <tr><td class="tu-vung">情</td><td>Tình</td><td>Gồm bộ Tâm (忄 - trái tim) và chữ Thanh (青 - xanh). <em>Mẹo nhớ: Cảm xúc phát ra từ trái tim gọi là "tình" cảm.</em></td></tr>
+                    <tr><td class="tu-vung">眾</td><td>Chúng</td><td>(Giản thể: 众). Bản phồn thể gồm bộ Huyết (血 - máu, gốc là chữ Mục - mắt) ở trên và 3 chữ Nhân (人 - người) ở dưới. <em>Mẹo nhớ: Rất nhiều người (3 chữ Nhân) tụ tập lại dưới cùng một tầm mắt tạo thành số "đông", quần "chúng".</em></td></tr>
+                    <tr><td class="tu-vung">生</td><td>Sanh/Sinh</td><td>Tượng hình. <em>Hình ảnh mầm non mọc từ mặt đất lên, mang ý nghĩa sinh ra, sự sống.</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="han-viet">11. Ngôn kỳ dĩ Phật Pháp giáo nhân, năng linh chúng sanh khai ngộ.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">言其以佛法教人，能令眾生開悟。</div>
+            <div class="dich-nghia">Dịch: Nghĩa là Bồ tát đem Phật pháp dạy người và có năng lực / có thể khiến cho chúng sanh được khai ngộ.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">言</td><td>Ngôn</td><td>Tượng hình. <em>Hình ảnh cái miệng và lưỡi phát ra âm thanh, tức là "lời nói".</em></td></tr>
+                    <tr><td class="tu-vung">其</td><td>Kỳ</td><td>Tượng hình. <em>Gốc là cái nia sảy gạo, sau mượn làm đại từ chỉ định "đó, ấy".</em></td></tr>
+                    <tr><td class="tu-vung">以</td><td>Dĩ</td><td>Gồm bộ Nhân (人 - người) ghép với chữ. <em>Thường dùng làm giới từ với nghĩa là "lấy", "đem", "dùng".</em></td></tr>
+                    <tr><td class="tu-vung">佛</td><td>Phật</td><td>Gồm bộ Nhân (亻- người) và chữ Phất (弗 - không). <em>Mẹo nhớ: Con người (Nhân) đã dứt bỏ sạch sẽ mọi phiền não vô minh (không - Phất) thì thành "Phật".</em></td></tr>
+                    <tr><td class="tu-vung">法</td><td>Pháp</td><td>Gồm bộ Thủy (氵- nước) và chữ Khứ (去 - đi/bỏ đi). <em>Mẹo nhớ: Đạo lý, luật lệ phải bằng phẳng như mặt nước (Thủy), gạt bỏ (Khứ) đi những điều bất công tà vạy.</em></td></tr>
+                    <tr><td class="tu-vung">教</td><td>Giáo</td><td>Gồm chữ Hiếu (孝 - hiếu thảo) và bộ Phộc (攵 - đánh nhẹ). <em>Mẹo nhớ: Dùng roi kề bên (Phộc) nhắc nhở con cái giữ đạo Hiếu (Hiếu) gọi là "dạy dỗ" (giáo).</em></td></tr>
+                    <tr><td class="tu-vung">人</td><td>Nhân</td><td>Tượng hình. <em>Con người.</em></td></tr>
+                    <tr><td class="tu-vung">能</td><td>Năng</td><td>Tượng hình con gấu. <em>Loài gấu có sức mạnh to lớn, nên mượn để chỉ "năng" lực, khả năng làm được việc gì đó.</em></td></tr>
+                    <tr><td class="tu-vung">令</td><td>Linh/Lệnh</td><td>Gồm bộ Nhân (人 - người) và bộ Tiết (卩 - quỳ). <em>Mẹo nhớ: Người quỳ xuống nhận lệnh từ trên ban xuống. Ở câu này đóng vai trò là động từ "khiến cho".</em></td></tr>
+                    <tr><td class="tu-vung">開</td><td>Khai</td><td>Gồm bộ Môn (門 - cửa) và chữ Kiên (幵 - mở, hai cái chốt cửa). <em>Mẹo nhớ: Tháo chốt để mở tung hai cánh cửa (Môn) ra gọi là "khai" (mở ra).</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="han-viet">12. Tu hành giả, tu cải hành vi, xả ác thủ thiện.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">修行者，修改行為，捨惡取善。</div>
+            <div class="dich-nghia">Dịch: Tu hành là sửa đổi hành vi, bỏ dữ làm lành.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">修</td><td>Tu</td><td>Gồm bộ Nhân (亻- người), bộ Cổ (古 - xưa), bộ Phộc (攵 - đánh nhẹ) và bộ Sam (彡 - lông tóc, làm đẹp). <em>Mẹo nhớ: Con người (Nhân) lấy những điều tốt đẹp từ xưa (Cổ) tự răn đe (Phộc) để làm đẹp, hoàn thiện bản thân (Sam) gọi là "tu" dưỡng.</em></td></tr>
+                    <tr><td class="tu-vung">行</td><td>Hành</td><td>Tượng hình. <em>Hình ảnh ngã tư đường. Nghĩa bóng là bước đi, làm việc, thực hành.</em></td></tr>
+                    <tr><td class="tu-vung">者</td><td>Giả</td><td>Gồm chữ Lão (老 - người già, viết lược) và chữ Bạch (白 - trắng/nói ra). <em>Dùng làm đại từ chỉ người: "người làm việc gì đó" (Tu hành giả = người tu hành).</em></td></tr>
+                    <tr><td class="tu-vung">改</td><td>Cải</td><td>Gồm chữ Kỷ (己 - bản thân mình) và bộ Phộc (攵 - đánh nhẹ). <em>Mẹo nhớ: Tự đánh, tự răn đe bản thân (Kỷ) để "sửa đổi" (cải) lỗi lầm.</em></td></tr>
+                    <tr><td class="tu-vung">為</td><td>Vi</td><td>Tượng hình. <em>Gốc là hình con voi bị bàn tay con người thuần phục để làm việc. Nghĩa là "làm", hành động (Hành vi).</em></td></tr>
+                    <tr><td class="tu-vung">捨</td><td>Xả</td><td>Gồm bộ Thủ (扌 - tay) và chữ Xá (舍 - căn nhà). <em>Mẹo nhớ: Dùng tay đem những thứ quý giá trong nhà mình ra cho người khác gọi là buông "xả".</em></td></tr>
+                    <tr><td class="tu-vung">惡</td><td>Ác</td><td>Gồm chữ Á (亞 - á tỳ, sự xấu xí đè nén) và bộ Tâm (心 - trái tim). <em>Mẹo nhớ: Cái tâm (lòng) chứa đựng những điều xấu xa, đê tiện thì là tâm "ác".</em></td></tr>
+                    <tr><td class="tu-vung">取</td><td>Thủ</td><td>Gồm bộ Nhĩ (耳 - cái tai) và bộ Hựu (又 - bàn tay). <em>Mẹo nhớ: Thời xưa ra chiến trường, binh lính dùng tay (Hựu) cắt tai (Nhĩ) giặc để tính công, nghĩa là "lấy", "giữ lấy".</em></td></tr>
+                    <tr><td class="tu-vung">善</td><td>Thiện</td><td>Gồm chữ Dương (羊 - con dê) ở trên và hai chữ Ngôn (言 - lời nói) ở dưới (biến thể thành bộ Củng). <em>Mẹo nhớ: Miệng nói ra những lời dịu dàng, hiền lành như con cừu/dê non là người lương "thiện".</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="han-viet">13. Tu hành giả, tu cải hành vi, ly tục tùng đạo dã.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">修行者，修改行為，離俗從道也。</div>
+            <div class="dich-nghia">Dịch: Tu hành là sửa đổi hành vi, lìa bỏ thế tục mà theo đạo.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <p><em>(Các chữ Tu, Hành, Giả, Cải, Vi đã được giải thích ở Câu 12)</em></p>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">離</td><td>Ly</td><td>Gồm chữ Ly (离 - chim sơn ca/mạng lưới) và bộ Truy (隹 - loài chim đuôi ngắn). <em>Mẹo nhớ: Cảnh tượng bầy chim cất cánh bay đi khỏi tổ, chia "ly", "lìa" xa.</em></td></tr>
+                    <tr><td class="tu-vung">俗</td><td>Tục</td><td>Gồm bộ Nhân (亻 - người) và chữ Cốc (谷 - thung lũng, hoặc ngũ cốc). <em>Mẹo nhớ: Người phàm phu (Nhân) suốt ngày quẩn quanh lo lắng chuyện cơm áo gạo tiền ngũ cốc (Cốc) là kẻ thế "tục".</em></td></tr>
+                    <tr><td class="tu-vung">從</td><td>Tùng</td><td>Gồm bộ Xích (彳 - bước chân trái), hai chữ Nhân (人 - người) và bộ Chỉ (止 - bước chân phải/dừng lại). <em>Mẹo nhớ: Hai người kẻ trước người sau, bước nối gót chân nhau gọi là "tùng" (đi theo, tuân theo).</em></td></tr>
+                    <tr><td class="tu-vung">道</td><td>Đạo</td><td>Gồm bộ Xước (辶 - bước đi) và chữ Thủ (首 - cái đầu). <em>Mẹo nhớ: Cái đầu (tượng trưng cho trí tuệ) dẫn dắt bước chân đi trên con đường đúng đắn gọi là "đạo".</em></td></tr>
+                    <tr><td class="tu-vung">也</td><td>Dã</td><td>Tượng hình. <em>Đây là một hư từ (trợ từ) thường đặt ở cuối câu trong Văn ngôn (Hán cổ) để nhấn mạnh sự khẳng định, kết thúc câu.</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="han-viet">14. Ý bất tham, sân, si; thân bất sát, đạo, dâm.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">意不貪瞋癡；身不殺盜淫。</div>
+            <div class="dich-nghia">Dịch: Ý không tham lam, sân hận, ngu si thân không sát sanh, trộm cắp và dâm ô.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">意</td><td>Ý</td><td>Gồm chữ Âm (音 - âm thanh) ở trên và bộ Tâm (心 - trái tim) ở dưới. <em>Mẹo nhớ: Âm thanh phát ra từ trong tim/đáy lòng chính là "ý" nghĩ của mình.</em></td></tr>
+                    <tr><td class="tu-vung">貪</td><td>Tham</td><td>Gồm chữ Kim (今 - hiện tại/nay) và bộ Bối (貝 - tiền bạc/vật quý). <em>Mẹo nhớ: Lúc nào (Kim) cũng nghĩ đến tiền bạc (Bối) là kẻ "tham" lam.</em></td></tr>
+                    <tr><td class="tu-vung">瞋</td><td>Sân</td><td>Gồm bộ Mục (目 - mắt) và chữ Chân (真 - chân thật). <em>Mẹo nhớ: Tức giận trợn trừng mắt (Mục) bộc lộ tính nết thật (Chân) là "sân" hận.</em></td></tr>
+                    <tr><td class="tu-vung">癡</td><td>Si</td><td>Gồm bộ Nạch (疒 - bệnh tật) và chữ Nghi (疑 - nghi ngờ). <em>Mẹo nhớ: Đầu óc mang tâm bệnh (Nạch) sinh ra u mê, cái gì cũng nghi ngờ (Nghi) là kẻ ngu "si".</em></td></tr>
+                    <tr><td class="tu-vung">身</td><td>Thân</td><td>Tượng hình. <em>Hình ảnh người phụ nữ mang thai, bụng to ra, dùng để chỉ "thân" thể, bản thân con người.</em></td></tr>
+                    <tr><td class="tu-vung">殺</td><td>Sát</td><td>Gồm bộ Thù (殳 - tay cầm vũ khí) và chữ Sát (杀 - giết/mượn âm). <em>Mẹo nhớ: Cầm binh khí (Thù) đâm chém là "sát" hại.</em></td></tr>
+                    <tr><td class="tu-vung">盜</td><td>Đạo</td><td>Gồm chữ Thứ (次 - lần lượt/thiếu thốn) và bộ Mãnh (皿 - mâm/bát đĩa). <em>Mẹo nhớ: Kẻ đói khát thiếu thốn (Thứ) dòm ngó mâm bát (Mãnh) của người khác sinh lòng trộm cắp ("đạo" tặc).</em></td></tr>
+                    <tr><td class="tu-vung">淫</td><td>Dâm</td><td>Gồm bộ Thủy (氵 - nước) và chữ Dâm (淫 - quá mức). <em>Mẹo nhớ: Buông thả dục vọng chảy tràn lan vô độ như nước (Thủy) là "dâm" ô.</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="han-viet">15. Khẩu bất lưỡng thiệt, bất ác khẩu, bất vọng ngữ.</div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">Xem đáp án</button>
+        
+        <div class="answer-section">
+            <div class="chu-han">口不兩舌，不惡口，不妄語。</div>
+            <div class="dich-nghia">Dịch: Miệng không nói hai lời, không nói lời hung dữ, không nói dối trá.</div>
+            
+            <div class="chiet-tu">
+                <strong>Giải thích chiết tự:</strong>
+                <p><em>(Các chữ Bất, Khẩu, Ác, Ngữ đã được giải thích ở các câu trước)</em></p>
+                <table>
+                    <tr><th>Chữ</th><th>Âm</th><th>Phân tích & Cách nhớ</th></tr>
+                    <tr><td class="tu-vung">口</td><td>Khẩu</td><td>Tượng hình. <em>Hình cái miệng mở ra. Nghĩa là miệng, lời nói.</em></td></tr>
+                    <tr><td class="tu-vung">兩</td><td>Lưỡng</td><td>Tượng hình. <em>Hình ảnh cái đòn gánh có hai đầu vểnh lên, mang ý nghĩa là "hai", "đôi". (Lưỡng thiệt = hai lưỡi/đòn xóc hai đầu).</em></td></tr>
+                    <tr><td class="tu-vung">舌</td><td>Thiệt</td><td>Gồm chữ Thiên (千 - một ngàn) và bộ Khẩu (口 - miệng). <em>Mẹo nhớ: Cái miệng (Khẩu) có thể thiên biến vạn hóa, nói được hàng ngàn (Thiên) từ là nhờ cái "lưỡi" (thiệt).</em></td></tr>
+                    <tr><td class="tu-vung">妄</td><td>Vọng</td><td>Gồm chữ Vong (亡 - mất mát/trốn chạy) và bộ Nữ (女 - phụ nữ). <em>Mẹo nhớ: Người đang trốn chạy (Vong) thường phải che đậy sự thật, nói dối ("vọng" ngữ) để thoát thân.</em></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleAnswer(btn) {
+            // Lấy phần tử chứa đáp án ngay sau nút bấm
+            var answerDiv = btn.nextElementSibling;
+            
+            // Kiểm tra trạng thái hiển thị
+            if (answerDiv.style.display === "none" || answerDiv.style.display === "") {
+                answerDiv.style.display = "block";
+                btn.textContent = "Ẩn đáp án";
+                btn.style.backgroundColor = "#e74c3c"; // Đổi màu nút để dễ nhận biết
+            } else {
+                answerDiv.style.display = "none";
+                btn.textContent = "Xem đáp án";
+                btn.style.backgroundColor = "#3498db"; // Trả lại màu ban đầu
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+
+    <div id="strokeModal" class="stroke-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modal-char-title">Hướng dẫn bút thuận</h3>
+            <div id="character-target"></div> 
+            <div class="modal-controls">
+                <button onclick="writer.animateCharacter()">Viết lại</button>
+                <button onclick="writer.quiz()" style="background-color: #f39c12;">Tự luyện viết</button>
+            </div>
+            <p style="font-size: 0.9em; color: #7f8c8d; margin-top: 15px;">
+                * Bấm "Tự luyện viết" và dùng chuột/cảm ứng để vẽ từng nét.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        var writer;
+        var modal = document.getElementById("strokeModal");
+
+        // Hàm mở popup và vẽ chữ
+        function openModal(char) {
+            modal.style.display = "flex";
+            document.getElementById("modal-char-title").innerText = "Bút thuận chữ: " + char;
+            
+            // Xóa chữ cũ (nếu có) trước khi vẽ chữ mới
+            document.getElementById("character-target").innerHTML = "";
+            
+            // Cấu hình bút viết
+            writer = HanziWriter.create('character-target', char, {
+                width: 250,
+                height: 250,
+                padding: 10,
+                strokeAnimationSpeed: 1.5, // Tốc độ vẽ nét
+                delayBetweenStrokes: 300, // Nghỉ giữa các nét
+                showOutline: true,        // Hiện mờ viền chữ
+                radicalColor: '#3498db'   // Đổi màu bộ thủ cho dễ nhận biết
+            });
+            
+            // Chờ 0.5s rồi tự động chạy hiệu ứng vẽ
+            setTimeout(function() {
+                writer.animateCharacter();
+            }, 500);
+        }
+
+        // Hàm đóng popup
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Click ra ngoài khoảng trắng cũng đóng popup
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Tự động tìm tất cả các chữ trong bảng Chiết tự để gắn hiệu ứng click
+        // Phần này giúp bạn không phải sửa lại 15 câu đã làm!
+        document.addEventListener("DOMContentLoaded", function() {
+            var tuVungElements = document.querySelectorAll('.tu-vung');
+            tuVungElements.forEach(function(el) {
+                el.addEventListener('click', function() {
+                    // Lấy ký tự đầu tiên trong ô (để tránh lấy nhầm khoảng trắng)
+                    var char = this.innerText.trim()[0];
+                    if(char) openModal(char);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
